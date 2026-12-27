@@ -1,0 +1,172 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f3f7ff;
+  color: #26344a;
+  line-height: 1.6;
+}
+
+header {
+  background-color: #ffffff;
+  padding: 20px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+
+header h2 {
+  color: #2463c7;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+nav a {
+  text-decoration: none;
+  color: #42536b;
+  font-size: 14px;
+}
+
+nav a:hover {
+  color: #2463c7;
+}
+
+.container {
+  width: 90%;
+  max-width: 900px;
+  margin: 40px auto;
+}
+
+.card {
+  background-color: #ffffff;
+  padding: 30px;
+  margin-bottom: 25px;
+  border-radius: 14px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+}
+
+h1 {
+  color: #2463c7;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #718096;
+  margin-bottom: 25px;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+textarea {
+  width: 100%;
+  min-height: 200px;
+  padding: 15px;
+  border: 1px solid #ccd8e8;
+  border-radius: 10px;
+  font-size: 15px;
+  font-family: Arial, sans-serif;
+  resize: vertical;
+  outline: none;
+}
+
+textarea:focus {
+  border-color: #2463c7;
+}
+
+.buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+
+button {
+  background-color: #2463c7;
+  color: white;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #174c9e;
+}
+
+.clear-btn {
+  background-color: #e7edf7;
+  color: #34445c;
+}
+
+.clear-btn:hover {
+  background-color: #d5deed;
+}
+
+.result-card h2 {
+  color: #2463c7;
+  margin-bottom: 12px;
+}
+
+#summaryOutput {
+  background-color: #f3f7ff;
+  padding: 18px;
+  border-radius: 10px;
+  margin-bottom: 25px;
+  min-height: 60px;
+  white-space: pre-wrap;
+}
+
+#keyPoints {
+  padding-left: 25px;
+  margin-bottom: 20px;
+}
+
+#keyPoints li {
+  margin-bottom: 8px;
+}
+
+.copy-btn {
+  margin-top: 10px;
+}
+
+@media (max-width: 700px) {
+  header {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  nav {
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .container {
+    margin: 20px auto;
+  }
+
+  .card {
+    padding: 20px;
+  }
+
+  .buttons button {
+    flex: 1;
+  }
+}

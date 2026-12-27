@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Result</title>
+  <link rel="stylesheet" href="/static/theme.css">
+  <link rel="stylesheet" href="/static/result.css">
+</head>
+<body class="app-page">
+{% set active_page = "result" %}
+{% include "_app_nav.html" %}
+  <main class="app-main">
+    <header class="page-header"><div><h1>Study Result</h1><p>Check your performance</p></div></header>
+  <div class="result-layout">
+    <section class="card result-checker">
+      <div class="card-heading">
+        <span class="section-icon">✓</span>
+        <div>
+          <p class="eyebrow">PERFORMANCE CHECK</p>
+          <h2>Check your result</h2>
+        </div>
+      </div>
+
+      <form id="resultForm" novalidate>
+        <label for="score">Your score <span>(0–100)</span></label>
+        <div class="score-input-wrap">
+          <input id="score" type="number" min="0" max="100" inputmode="numeric" placeholder="Enter a score" required>
+          <span>%</span>
+        </div>
+        <p id="scoreMessage" class="inline-message" aria-live="polite"></p>
+        <button id="check" type="submit">Show result</button>
+      </form>
+
+      <section id="result" class="score-result" hidden aria-live="polite">
+        <div id="grade" class="grade-badge">–</div>
+        <div class="score-result-content">
+          <p class="numeric-score"><strong id="scoreValue">0</strong><span>/ 100</span></p>
+          <p id="message" class="feedback-message"></p>
+          <div class="progress-track" role="progressbar" aria-label="Score percentage" aria-valuemin="0" aria-valuemax="100">
+            <div id="scoreProgress" class="progress-fill"></div>
+          </div>
+          <p id="progressLabel" class="progress-label">0%</p>
+        </div>
+      </section>
+    </section>
+
+    <aside class="card result-actions">
+      <h2>Ready for more?</h2>
+      <p>Keep practicing and turn every result into progress.</p>
+      <a href="/quiz" class="primary-button">Retake / Take New Quiz</a>
+      <a href="/dashboard" class="secondary-button">Back to Dashboard</a>
+    </aside>
+  </div>
+
+  <section class="card history-section">
+    <div class="history-heading">
+      <div>
+        <p class="eyebrow">YOUR PROGRESS</p>
+        <h2>Recent Quiz Results</h2>
+      </div>
+    </div>
+
+    <div class="summary-strip" aria-label="Quiz result summary">
+      <div><span>Total Quizzes Taken</span><strong id="totalQuizzes">0</strong></div>
+      <div><span>Average Score</span><strong id="averageScore">0%</strong></div>
+      <div><span>Best Score</span><strong id="bestScore">0%</strong></div>
+    </div>
+
+    <div id="historyEmpty" class="empty-state" hidden>
+      <div class="empty-icon">📊</div>
+      <p>No quiz results yet. Take a quiz to see your progress!</p>
+      <a href="/quiz" class="primary-button">Take a Quiz</a>
+    </div>
+
+    <div id="historyTableWrap" class="history-table-wrap">
+      <table class="history-table">
+        <thead><tr><th>Subject</th><th>Difficulty</th><th>Score</th><th>Date</th></tr></thead>
+        <tbody id="historyRows"></tbody>
+      </table>
+    </div>
+  </section>
+  </main>
+  <script src="/static/result.js"></script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Timetable</title>
+    <link rel="stylesheet" href="/static/theme.css">
+    <link rel="stylesheet" href="/static/timetable.css">
+</head>
+<body class="app-page">
+{% set active_page = "timetable" %}
+{% include "_app_nav.html" %}
+<main class="app-main">
+<div class="container">
+
+    <header class="page-header">
+      <div>
+        <h1>AI Study Companion</h1>
+        <p>Plan your study time and achieve your goals</p>
+      </div>
+    </header>
+
+    <section class="form-box">
+        <h2>Study Time Availability</h2>
+
+        <form id="studyForm">
+
+            <label>Select Day</label>
+            <select id="day" required>
+                <option value="">Choose Day</option>
+                <option>Monday</option>
+                <option>Tuesday</option>
+                <option>Wednesday</option>
+                <option>Thursday</option>
+                <option>Friday</option>
+                <option>Saturday</option>
+                <option>Sunday</option>
+            </select>
+
+            <label>Subject Name</label>
+            <input type="text" id="subject"
+                   placeholder="Enter subject name" required>
+
+            <label>Available Study Time</label>
+            <input type="time" id="start" required>
+            <input type="time" id="end" required>
+
+            <label>Study Duration (hours)</label>
+            <input type="number" id="duration"
+                   min="1" max="12" value="1" required>
+
+            <button type="submit">Add Study Time</button>
+        </form>
+
+        <div id="message"></div>
+    </section>
+
+    <section class="timetable-box">
+        <h2>Weekly Study Timetable</h2>
+
+        <button id="generate">Generate Timetable</button>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Day</th>
+                        <th>Subject</th>
+                        <th>Study Time</th>
+                        <th>Duration</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                    <tr>
+                        <td colspan="4">Your timetable will appear here.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</div>
+</main>
+
+<script src="/static/timetable.js"></script>
+</body>
+</html>

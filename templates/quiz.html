@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Study Companion - Quiz</title>
+    <link rel="stylesheet" href="/static/theme.css">
+    <link rel="stylesheet" href="/static/quiz.css">
+</head>
+<body class="app-page">
+{% set active_page = "quiz" %}
+{% include "_app_nav.html" %}
+<main class="app-main">
+<header class="page-header">
+  <div>
+    <h1>AI Study Companion</h1>
+    <p>Test Your Knowledge</p>
+  </div>
+</header>
+
+<div class="container">
+
+    <div id="setup">
+        <h2>Generate Your Quiz</h2>
+        <p>Select your subject and difficulty level.</p>
+        <form id="quizSetupForm">
+            <label>Choose Subject</label>
+            <select id="subject">
+                <option value="Programming">Programming</option>
+                <option value="Networking">Networking</option>
+                <option value="Database">Database</option>
+                <option value="Mathematics">Mathematics</option>
+            </select>
+
+            <label>Difficulty Level</label>
+            <select id="difficulty">
+                <option>Easy</option>
+                <option>Medium</option>
+                <option>Hard</option>
+            </select>
+
+            <button type="submit">Generate Quiz</button>
+            <p id="quizMessage" class="message" aria-live="polite"></p>
+        </form>
+    </div>
+
+    <div id="quiz" class="hidden">
+        <h2 id="quizTitle">Quiz</h2>
+        <p id="progress"></p>
+        <h3 id="question"></h3>
+        <div id="options"></div>
+
+        <button id="nextBtn" onclick="nextQuestion()">Next Question</button>
+        <button id="submitBtn" onclick="submitQuiz()" class="hidden">Submit Quiz</button>
+    </div>
+
+    <div id="result" class="hidden">
+        <h2>Quiz Completed!</h2>
+        <h1 id="score"></h1>
+        <p id="percentage"></p>
+        <div id="review"></div>
+        <button onclick="location.reload()">Try Again</button>
+    </div>
+
+</div>
+
+<footer>
+    <p>AI Study Companion | Learn Smart, Study Better</p>
+</footer>
+</main>
+<script src="/static/quiz.js"></script>
+</body>
+</html>

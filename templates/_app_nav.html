@@ -1,0 +1,15 @@
+<aside class="app-sidebar" aria-label="Main navigation">
+  <div class="app-brand">
+    <div class="app-brand-icon">🎓</div>
+    <div><strong>AI Study</strong><span>Companion</span></div>
+  </div>
+  <nav class="app-nav">
+    <a href="/dashboard" class="{% if active_page == 'dashboard' %}active{% endif %}">▦ <span>Dashboard</span></a>
+    <a href="/timetable" class="{% if active_page == 'timetable' %}active{% endif %}">📅 <span>Timetable</span></a>
+    <a href="/subject" class="{% if active_page == 'subject' %}active{% endif %}">📚 <span>Subjects</span></a>
+    <a href="/quiz" class="{% if active_page == 'quiz' %}active{% endif %}">❓ <span>Quiz</span></a>
+    <a href="/result" class="{% if active_page == 'result' %}active{% endif %}">✅ <span>Result</span></a>
+    <a href="/notes" class="{% if active_page == 'notes' %}active{% endif %}">📝 <span>Notes</span></a>
+    <a href="{{ url_for('auth.logout') }}" class="logout">↪ <span>Logout</span></a>
+  </nav>
+</aside>

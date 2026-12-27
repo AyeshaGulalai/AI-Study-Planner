@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subjects & Deadlines</title>
+    <link rel="stylesheet" href="/static/theme.css">
+    <link rel="stylesheet" href="/static/subject.css">
+</head>
+<body class="app-page">
+{% set active_page = "subject" %}
+{% include "_app_nav.html" %}
+<main class="app-main">
+    <header class="page-header"><div><h1>My Subjects &amp; Deadlines</h1><p>Organize coursework and upcoming exams</p></div></header>
+    <div class="container">
+
+    <h2>Add a New Subject</h2>
+
+    <form id="subjectForm">
+
+        <label>Subject Name:</label>
+        <input type="text" id="subjectName" placeholder="Enter subject name" required>
+
+        <label>Assignment or Exam:</label>
+        <input type="text" id="taskName" placeholder="Enter assignment or exam name" required>
+
+        <label>Deadline:</label>
+        <input type="date" id="deadline" required>
+
+        <button type="submit">Add Subject</button>
+
+    </form>
+    <p id="subjectMessage" class="inline-message" aria-live="polite"></p>
+    <div id="subjectList"></div>
+
+</div>
+</main>
+    <script src="/static/subject.js"></script>
+</body>
+</html>

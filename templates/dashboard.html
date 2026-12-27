@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Study Companion | Dashboard</title>
+  <link rel="stylesheet" href="/static/theme.css">
+  <link rel="stylesheet" href="/static/dashboard.css">
+  <script src="/static/dashboard.js" defer></script>
+</head>
+<body>
+
+  <div class="app">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-icon">🎓</div>
+        <div>
+          <h1 id="studentWelcome">Welcome back, student!</h1>
+
+<script>
+    const currentUser = JSON.parse(
+        sessionStorage.getItem("studyPlannerCurrentUser") || "null"
+    );
+
+    if (currentUser && currentUser.name) {
+        document.getElementById("studentWelcome").textContent =
+            "Welcome back, " + currentUser.name + "!";
+    }
+</script>
+          <p>AI Study Companion</p>
+        </div>
+      </div>
+
+      <p class="menu-title">MAIN MENU</p>
+
+      <nav class="navigation">
+        <a href="/dashboard" class="nav-link active">▦ Dashboard</a>
+        <a href="/subject" class="nav-link">📚 Subjects &amp; Deadlines</a>
+        <a href="/timetable" class="nav-link">📅 Study Timetable</a>
+        <a href="/notes" class="nav-link">📝 Notes</a>
+        <a href="/quiz" class="nav-link">❓ Quiz</a>
+        <a href="/result" class="nav-link">✅ Result</a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="tip-icon">✦</div>
+        <h3>Keep learning!</h3>
+        <p>Small steps every day lead to big achievements.</p>
+        <a href="{{ url_for('auth.logout') }}" class="nav-link" style="display:block;margin-top:14px;color:#fecaca;">↪ Logout</a>
+      </div>
+    </aside>
+
+    <!-- Main content -->
+    <main class="main-content">
+
+      <header class="topbar">
+        <button class="menu-toggle" id="menuToggle"
+          aria-label="Toggle navigation">☰</button>
+
+        <div>
+          <p class="small-heading">YOUR LEARNING SPACE</p>
+          <h2>Dashboard</h2>
+        </div>
+
+        <div class="topbar-right">
+          <span class="today" id="today"></span>
+          <div class="avatar" id="avatar">S</div>
+        </div>
+      </header>
+
+      <!-- Welcome section -->
+      <section class="welcome">
+        <div>
+          <p class="welcome-label">YOUR PERSONAL STUDY ASSISTANT</p>
+          <h1>Welcome back, <span id="studentName">Student</span>! 👋</h1>
+          <p>Let's make today productive. Your learning journey starts here.</p>
+          <a href="/timetable" class="primary-button">
+            View Study Timetable →
+          </a>
+        </div>
+        <div class="welcome-art" aria-hidden="true">📚</div>
+      </section>
+
+      <!-- Summary cards -->
+      <section class="section">
+        <div class="section-heading">
+          <div>
+            <h2>Your Study Overview</h2>
+            <p>Here's a quick look at your study activities.</p>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card">
+            <div class="stat-top">
+              <div class="stat-icon blue">◷</div>
+              <span class="stat-tag">Study time</span>
+            </div>
+            <h3 id="studyHours">0 hrs</h3>
+            <p>Scheduled study hours</p>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-top">
+              <div class="stat-icon orange">▤</div>
+              <span class="stat-tag">Deadlines</span>
+            </div>
+            <h3 id="deadlineCount">0</h3>
+            <p>Upcoming deadlines</p>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-top">
+              <div class="stat-icon purple">✎</div>
+              <span class="stat-tag">Practice</span>
+            </div>
+            <h3 id="quizCount">0</h3>
+            <p>Available quizzes</p>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-top">
+              <div class="stat-icon green">📚</div>
+              <span class="stat-tag">Learning</span>
+            </div>
+            <h3 id="subjectCount">0</h3>
+            <p>Added subjects</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Activity and deadlines -->
+      <section class="content-grid">
+
+        <article class="panel">
+          <div class="panel-heading">
+            <div>
+              <h2>Recent Activity</h2>
+              <p>Your latest study activities</p>
+            </div>
+            <span class="heading-icon">↗️</span>
+          </div>
+          <div id="activityList" class="activity-list"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-heading">
+            <div>
+              <h2>Upcoming Deadlines</h2>
+              <p>Stay ahead of your work</p>
+            </div>
+            <a class="text-link" href="/subject">View all</a>
+          </div>
+          <div id="deadlineList" class="deadline-list"></div>
+        </article>
+
+      </section>
+
+      <!-- Quick actions -->
+      <section class="section quick-section">
+        <div class="section-heading">
+          <div>
+            <h2>Quick Actions</h2>
+            <p>What would you like to do today?</p>
+          </div>
+        </div>
+
+        <div class="quick-grid">
+          <a href="/subject" class="quick-card">
+            <span class="quick-icon blue">＋</span>
+            <span><strong>Add Subject</strong><small>Organize your courses</small></span>
+            <span class="arrow">→</span>
+          </a>
+
+          <a href="/timetable" class="quick-card">
+            <span class="quick-icon purple">▦</span>
+            <span><strong>Study Timetable</strong><small>Plan your study hours</small></span>
+            <span class="arrow">→</span>
+          </a>
+
+          <a href="/quiz" class="quick-card">
+            <span class="quick-icon green">✎</span>
+            <span><strong>Practice Quiz</strong><small>Test your knowledge</small></span>
+            <span class="arrow">→</span>
+          </a>
+        </div>
+      </section>
+
+      <footer>
+        <p>© 2026 StudyMate · AI Study Companion</p>
+        <p>Learn smarter, one day at a time ✨</p>
+      </footer>
+
+    </main>
+  </div>
+
+</body>
+</html>

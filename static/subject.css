@@ -1,0 +1,193 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f5ff;
+    padding: 30px;
+}
+
+h1 {
+    text-align: center;
+    color: #1e3a8a;
+    margin-bottom: 30px;
+}
+
+.container {
+    max-width: 600px;
+    margin: auto;
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+h2 {
+    color: #2563eb;
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 18px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+button {
+    background-color: #2563eb;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #1e40af;
+}
+#subjectList {
+    margin-top: 30px;
+}
+
+.subject-card {
+    background-color: #eff6ff;
+    border-left: 5px solid #2563eb;
+    padding: 18px;
+    margin-top: 15px;
+    border-radius: 8px;
+}
+
+.subject-card h3 {
+    color: #1e3a8a;
+    margin-bottom: 10px;
+}
+
+.subject-card p {
+    margin-bottom: 8px;
+    color: #444;
+}
+
+.delete-btn {
+    background-color: #dc2626;
+    margin-top: 10px;
+}
+
+.delete-btn:hover {
+    background-color: #991b1b;
+}
+/* Edit Button */
+.edit-btn {
+    background-color: #dbeafe;
+    color: #1e40af;
+    margin-top: 10px;
+    margin-right: 8px;
+}
+
+.edit-btn:hover {
+    background-color: #bfdbfe;
+}
+
+/* Better Delete Button */
+.delete-btn {
+    background-color: #dc2626;
+    margin-top: 10px;
+}
+
+.delete-btn:hover {
+    background-color: #991b1b;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+    body {
+        padding: 15px;
+    }
+
+    .container {
+        width: 100%;
+        padding: 18px;
+    }
+
+    button {
+        padding: 10px 14px;
+    }
+}
+/* Form Styling */
+form {
+    background-color: #ffffff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* Input Focus Effect */
+input:focus {
+    outline: none;
+    border: 1px solid #2563eb;
+    box-shadow: 0 0 5px rgba(37, 99, 235, 0.3);
+    transition: 0.3s;
+}
+
+/* Add Button */
+button[type="submit"] {
+    width: 100%;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+button[type="submit"]:hover {
+    transform: translateY(-2px);
+}
+/* Subject Card Improvements */
+.subject-card {
+    transition: 0.3s;
+}
+
+.subject-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Subject Heading */
+.subject-card h3 {
+    font-size: 20px;
+}
+.subject-card p strong {
+    color: #1e3a8a;
+}
+@media (max-width: 480px) {
+    body {
+        padding: 12px;
+    }
+
+    .container {
+        padding: 15px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    .subject-card {
+        padding: 15px;
+    }
+}.deadline-status {
+    display: inline-block;
+    padding: 5px 12px;
+    background-color: #dbeafe;
+    color: #1e40af;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}

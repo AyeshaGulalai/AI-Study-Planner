@@ -1,0 +1,133 @@
+:root {
+  --navy-950: #07152f;
+  --navy-900: #0b1f44;
+  --slate-700: #334155;
+  --slate-600: #475569;
+  --slate-500: #64748b;
+  --blue-700: #1d4ed8;
+  --blue-600: #2563eb;
+  --blue-500: #3b82f6;
+  --blue-100: #dbeafe;
+  --page-bg: #eef3f9;
+  --surface: #ffffff;
+  --border: #dfe7f1;
+  --muted: #6b7280;
+  --success: #15803d;
+  --danger: #dc2626;
+  --warning: #b45309;
+  --shadow: 0 10px 30px rgba(15, 35, 74, 0.08);
+  --radius: 16px;
+  --sidebar-width: 250px;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--page-bg);
+  color: var(--navy-950);
+  font-family: var(--font-family, Inter, ui-sans-serif, system-ui, sans-serif);
+  line-height: 1.5;
+}
+button, input, select, textarea { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+a { color: inherit; }
+
+.app-page { background: var(--page-bg); }
+.app-shell { min-height: 100vh; }
+.app-sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: var(--sidebar-width);
+  padding: 26px 18px;
+  background: var(--navy-950);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  z-index: 30;
+}
+.app-brand { display: flex; align-items: center; gap: 12px; padding: 4px 8px 24px; }
+.app-brand-icon {
+  width: 42px; height: 42px; border-radius: 12px;
+  display: grid; place-items: center;
+  background: linear-gradient(135deg, var(--blue-500), var(--blue-700));
+  box-shadow: 0 8px 18px rgba(37, 99, 235, 0.28);
+}
+.app-brand strong { display: block; font-size: 15px; }
+.app-brand span { color: #aebbd1; font-size: 12px; }
+.app-nav { display: grid; gap: 7px; }
+.app-nav a {
+  display: flex; align-items: center; gap: 10px;
+  min-height: 44px; padding: 10px 12px;
+  border-radius: 10px; text-decoration: none;
+  color: #c7d2e3; transition: 180ms ease;
+}
+.app-nav a:hover { background: rgba(255,255,255,.08); color: #fff; transform: translateX(2px); }
+.app-nav a.active { background: var(--blue-600); color: #fff; box-shadow: 0 8px 18px rgba(37,99,235,.25); }
+.app-nav a.logout { margin-top: 10px; color: #fecaca; }
+.app-main { margin-left: var(--sidebar-width); min-height: 100vh; padding: 28px 34px 40px; }
+.page-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 22px; }
+.page-header h1 { margin: 0; font-size: clamp(24px, 3vw, 32px); }
+.page-header p { margin: 4px 0 0; color: var(--muted); }
+
+.card, .form-box, .timetable-box, .panel, .subject-card, .review-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+input, select, textarea {
+  width: 100%;
+  border: 1px solid #ccd7e5;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--navy-950);
+  padding: 12px 13px;
+  outline: none;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: var(--blue-600);
+  box-shadow: 0 0 0 4px rgba(37,99,235,.12);
+}
+button, .primary-button {
+  border: 0;
+  border-radius: 10px;
+  padding: 11px 16px;
+  background: var(--blue-600);
+  color: #fff;
+  cursor: pointer;
+  font-weight: 700;
+  text-decoration: none;
+  transition: 180ms ease;
+}
+button:hover, .primary-button:hover { background: var(--blue-700); transform: translateY(-1px); box-shadow: 0 8px 18px rgba(37,99,235,.18); }
+button:focus-visible, a:focus-visible { outline: 3px solid rgba(59,130,246,.28); outline-offset: 3px; }
+button:disabled { opacity: .65; cursor: wait; transform: none; }
+.message, #message, #loginMessage, #otpMessage, #signupMessage, .inline-message {
+  min-height: 20px;
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.message.error, #message.error, .inline-message.error { color: var(--danger); }
+.message.success, #message.success, .inline-message.success { color: var(--success); }
+.loading::after { content: " ..."; }
+
+.mobile-menu { display: none; }
+@media (max-width: 820px) {
+  .app-sidebar {
+    position: sticky; top: 0; width: 100%; height: auto;
+    padding: 10px 14px; flex-direction: row; align-items: center;
+  }
+  .app-brand { padding: 0; margin-right: auto; }
+  .app-brand span, .app-brand strong { display: none; }
+  .app-nav { display: flex; gap: 4px; overflow-x: auto; }
+  .app-nav a { min-height: 40px; padding: 8px 10px; white-space: nowrap; }
+  .app-nav a span { display: none; }
+  .app-nav a.logout { margin: 0; }
+  .app-main { margin-left: 0; padding: 20px 16px 32px; }
+  .page-header { align-items: flex-start; }
+}

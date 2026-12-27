@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Notes Summarizer</title>
+  <link rel="stylesheet" href="/static/theme.css">
+  <link rel="stylesheet" href="/static/notes.css">
+</head>
+<body class="app-page">
+{% set active_page = "notes" %}
+{% include "_app_nav.html" %}
+<main class="app-main">
+  <header class="page-header">
+    <div>
+    <h2>AI Study Companion</h2>
+    <p>Turn notes into a clear summary</p>
+    </div>
+  </header>
+
+  <div class="container">
+    <section class="card">
+      <h1>AI Notes Summarizer</h1>
+      <p class="subtitle">
+        Turn your long study notes into simple summaries
+        and important key points.
+      </p>
+
+      <label for="notesInput">Enter Your Notes</label>
+      <textarea id="notesInput"
+        placeholder="Paste or type your study notes here..."></textarea>
+
+      <div class="buttons">
+        <button id="summarizeBtn">Summarize My Notes</button>
+        <button id="clearBtn" class="clear-btn">Clear</button>
+      </div>
+      <p id="notesMessage" class="message" aria-live="polite"></p>
+    </section>
+
+    <section class="card result-card">
+      <h2>Your Summary</h2>
+      <div id="summaryOutput">
+        Your summary will appear here.
+      </div>
+
+      <h2>Key Points</h2>
+      <ul id="keyPoints">
+        <li>Your important points will appear here.</li>
+      </ul>
+
+      <button id="copyBtn" class="copy-btn">Copy Summary</button>
+    </section>
+  </div>
+</main>
+
+  <script src="/static/notes.js"></script>
+</body>
+</html>
